@@ -3,11 +3,24 @@ const canvas = document.getElementById("drawingCanvas");
 
 // Get the 2D drawing context  // A Pencil to draw on that board
 const ctx = canvas.getContext("2d");
-
+const colorPicker = document.getElementById("colorPicker");
+const strokeWidth = document.getElementById("strokeWidth");
 ctx.lineWidth = 2;
 ctx.lineCap = "round";
 ctx.lineJoin = "round";
 ctx.strokeStyle = "#000000";
+
+colorPicker.addEventListener("input", function () {
+
+    ctx.strokeStyle = colorPicker.value;
+
+});
+
+strokeWidth.addEventListener("input", function () {
+
+    ctx.lineWidth = strokeWidth.value;
+
+});
 
 // Variable to check whether the user is drawing
 let isDrawing = false;
