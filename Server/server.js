@@ -14,9 +14,26 @@ app.use(express.static("Client"));
 
 const PORT = 3000;
 
+let onlineUsers = [];
+
+
+
+let userCount = 1;
+
 io.on("connection", (socket) => {
 
     console.log("A user connected!");
+
+    onlineUsers.push({
+    id: socket.id,
+    name: "User " + userCount
+});
+
+userCount++;
+
+    console.log(onlineUsers);
+
+    io.emit("onlineUsers", onlineUsers);
 
     socket.on("drawing", (data) => {
 
@@ -31,7 +48,11 @@ io.on("connection", (socket) => {
 
     socket.on("disconnect", () => {
 
-        console.log("User disconnected!");
+         onlineUsers = onlineUsers.filter(user => user.id !== socket.id);
+
+    console.log(onlineUsers);
+
+    io.emit("onlineUsers", onlineUsers);
 
     });
 

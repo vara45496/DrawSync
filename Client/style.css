@@ -20,3 +20,25 @@ header{
     border:2px solid black;
     background:white;
 }
+
+#workspace{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+#canvasContainer{
+    flex:1;
+}
+
+#users{
+    width:250px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+    background:white;
+}
+
+#userList{
+    padding-left:20px;
+}

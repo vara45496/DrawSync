@@ -1,5 +1,7 @@
 const socket = io();
 
+const usersList = document.getElementById("userList");
+
 let previousPoint = null;
 
 // Get the canvas
@@ -59,4 +61,19 @@ socket.on("drawingEnd", () => {
 
     previousPoint = null;
 
+});
+
+socket.on("onlineUsers", (users) => {
+
+    usersList.innerHTML = "";
+
+   users.forEach((user) => {
+
+    const li = document.createElement("li");
+
+    li.textContent = "🟢 " + user.name;
+
+    usersList.appendChild(li);
+
+});
 });
