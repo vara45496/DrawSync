@@ -5,6 +5,9 @@ const canvas = document.getElementById("drawingCanvas");
 const ctx = canvas.getContext("2d");
 const colorPicker = document.getElementById("colorPicker");
 const strokeWidth = document.getElementById("strokeWidth");
+const brushBtn = document.getElementById("brushBtn");
+const eraserBtn = document.getElementById("eraserBtn");
+const clearBtn = document.getElementById("clearBtn");
 ctx.lineWidth = 2;
 ctx.lineCap = "round";
 ctx.lineJoin = "round";
@@ -19,6 +22,21 @@ colorPicker.addEventListener("input", function () {
 strokeWidth.addEventListener("input", function () {
 
     ctx.lineWidth = strokeWidth.value;
+
+});
+
+brushBtn.addEventListener("click", function () {
+    ctx.strokeStyle = colorPicker.value;
+});
+
+eraserBtn.addEventListener("click", function () {
+    ctx.strokeStyle = "white";
+});
+
+
+clearBtn.addEventListener("click", function () {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 });
 
