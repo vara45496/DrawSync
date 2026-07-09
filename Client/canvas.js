@@ -1,6 +1,6 @@
 // Get the canvas element // A White Board
 const canvas = document.getElementById("drawingCanvas");
-
+let currentTool = "brush";
 // Get the 2D drawing context  // A Pencil to draw on that board
 const ctx = canvas.getContext("2d");
 const colorPicker = document.getElementById("colorPicker");
@@ -26,11 +26,18 @@ strokeWidth.addEventListener("input", function () {
 });
 
 brushBtn.addEventListener("click", function () {
+    currentTool = "brush";
+
+    ctx.globalCompositeOperation = "source-over";
+
     ctx.strokeStyle = colorPicker.value;
 });
 
 eraserBtn.addEventListener("click", function () {
-    ctx.strokeStyle = "white";
+    currentTool = "eraser";
+
+    ctx.globalCompositeOperation = "destination-out";
+
 });
 
 
@@ -65,12 +72,25 @@ canvas.addEventListener("mousemove", function (event) {
 
     ctx.stroke();
 
+    socket.emit("drawing", {
+    x: event.offsetX,
+    y: event.offsetY,
+
+    color: ctx.strokeStyle,
+
+    lineWidth: ctx.lineWidth,
+    tool: currentTool
+
+});
+
 });
 
 // When Mouse button Released
 canvas.addEventListener("mouseup", function () {
 
     isDrawing = false;
+
+     socket.emit("drawingEnd");
 
 });
 
