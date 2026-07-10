@@ -51,8 +51,8 @@ clearBtn.addEventListener("click", function () {
 let isDrawing = false;
 
 //When User pressed the Mouse Button
-canvas.addEventListener("mousedown", function () {
-
+canvas.addEventListener("mousedown", function (event) {
+    console.log("Mouse Down");
     isDrawing = true;
 
     ctx.beginPath();
@@ -63,7 +63,16 @@ canvas.addEventListener("mousedown", function () {
 
 // Mouse Movement
 canvas.addEventListener("mousemove", function (event) {
+    console.log("isDrawing =", isDrawing);
 
+    socket.emit("cursorMove", {
+    id: socket.id,
+    name: myName,
+    color: myColor,
+    x: event.offsetX,
+    y: event.offsetY
+});
+    
     if (!isDrawing) {
         return;
     }
@@ -87,10 +96,24 @@ canvas.addEventListener("mousemove", function (event) {
 
 // When Mouse button Released
 canvas.addEventListener("mouseup", function () {
-
+    console.log("Mouse Up");
     isDrawing = false;
 
      socket.emit("drawingEnd");
 
+});
+
+window.addEventListener("blur", function () {
+    isDrawing = false;
+    ctx.beginPath();          // Reset current path
+    socket.emit("drawingEnd");
+});
+
+document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+        isDrawing = false;
+        ctx.beginPath();      // Reset current path
+        socket.emit("drawingEnd");
+    }
 });
 

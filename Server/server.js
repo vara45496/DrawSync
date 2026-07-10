@@ -18,22 +18,45 @@ let onlineUsers = [];
 
 
 
-let userCount = 1;
+const colors = [
+    "#3498db", // Blue
+    "#e74c3c", // Red
+    "#2ecc71", // Green
+    "#f39c12", // Orange
+    "#9b59b6", // Purple
+    "#1abc9c", // Cyan
+    "#e91e63", // Pink
+    "#795548"  // Brown
+];
+
+let colorIndex = 0;
 
 io.on("connection", (socket) => {
 
     console.log("A user connected!");
 
-    onlineUsers.push({
+    socket.on("join", (data) => {
+      const assignedColor = colors[colorIndex];
+
+     colorIndex = (colorIndex + 1) % colors.length;
+        onlineUsers.push({
+            id: socket.id,
+            name: data.name,
+            color: assignedColor
+
+        });
+
+        console.log(onlineUsers);
+
+        io.emit("onlineUsers", onlineUsers);
+
+        socket.emit("userInfo", {
     id: socket.id,
-    name: "User " + userCount
+    name: data.name,
+    color: assignedColor
 });
 
-userCount++;
-
-    console.log(onlineUsers);
-
-    io.emit("onlineUsers", onlineUsers);
+    });
 
     socket.on("drawing", (data) => {
 
@@ -56,7 +79,15 @@ userCount++;
 
     });
 
+    socket.on("cursorMove", (data) => {
+
+    socket.broadcast.emit("cursorMove", data);
+
     
+});
+
+
+
 
 });
 

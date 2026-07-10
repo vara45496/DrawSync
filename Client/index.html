@@ -11,7 +11,26 @@
     <h1>🎨 Collaborative Drawing Canvas</h1>
    </header>
 
-  <main>
+   <div id="joinScreen">
+
+    <div id="joinBox">
+
+        <h2>Welcome 👋</h2>
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Enter your name">
+
+        <button id="joinBtn">
+            Join
+        </button>
+
+    </div>
+
+</div>
+
+  <main id="app">
      <!-- Toolbar -->
      <section id="toolbar">
       <button id="brushBtn">🖌 Brush</button>
@@ -49,6 +68,8 @@
             width="1200"
             height="600">
         </canvas>
+
+        <div id="remoteCursors"></div>
     </section>
 
     <aside id="users">
@@ -64,8 +85,8 @@
 
   </main>
    <script src="/socket.io/socket.io.js"></script>
-   <script src="canvas.js"></script>
    <script src="websocket.js"></script>
+   <script src="canvas.js"></script>
    <script src="main.js"></script>
    
   
