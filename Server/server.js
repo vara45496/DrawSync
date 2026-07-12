@@ -14,7 +14,9 @@ app.use(express.static("Client"));
 
 const PORT = 3000;
 
-let onlineUsers = [];
+const rooms = {};
+
+
 
 
 
@@ -36,52 +38,97 @@ io.on("connection", (socket) => {
     console.log("A user connected!");
 
     socket.on("join", (data) => {
+
+      socket.join(data.roomId);
+
+      socket.roomId = data.roomId;
+
+      if (!rooms[data.roomId]) {
+
+       rooms[data.roomId] = [];
+
+     }
+
+      console.log(data.name + " joined room " + data.roomId);
+
       const assignedColor = colors[colorIndex];
 
      colorIndex = (colorIndex + 1) % colors.length;
-        onlineUsers.push({
-            id: socket.id,
-            name: data.name,
-            color: assignedColor
+        // onlineUsers.push({
+           // id: socket.id,
+            //name: data.name,
+            //color: assignedColor
 
-        });
+        //});
 
-        console.log(onlineUsers);
+        //console.log(onlineUsers);
 
-        io.emit("onlineUsers", onlineUsers);
+        //io.emit("onlineUsers", onlineUsers);
 
-        socket.emit("userInfo", {
+        rooms[data.roomId].push({
+
+    id: socket.id,
+
+    name: data.name,
+
+    color: assignedColor
+
+});
+   console.log("Current Rooms:");
+   console.log(rooms);
+
+   socket.emit("userInfo", {
     id: socket.id,
     name: data.name,
     color: assignedColor
 });
 
+    io.to(data.roomId).emit("onlineUsers", rooms[data.roomId]);
+
+        
+
     });
 
     socket.on("drawing", (data) => {
 
-    socket.broadcast.emit("drawing", data);
+    socket.to(socket.roomId).emit("drawing", data);
 
    });
     socket.on("drawingEnd", () => {
 
-    socket.broadcast.emit("drawingEnd");
+   socket.to(socket.roomId).emit("drawingEnd");
 
    });
 
-    socket.on("disconnect", () => {
+   socket.on("disconnect", () => {
 
-         onlineUsers = onlineUsers.filter(user => user.id !== socket.id);
+    if (socket.roomId && rooms[socket.roomId]) {
 
-    console.log(onlineUsers);
+        rooms[socket.roomId] = rooms[socket.roomId].filter(
+            user => user.id !== socket.id
+        );
 
-    io.emit("onlineUsers", onlineUsers);
+        io.to(socket.roomId).emit(
+            "onlineUsers",
+            rooms[socket.roomId]
+        );
 
-    });
+        if (rooms[socket.roomId].length === 0) {
+
+            delete rooms[socket.roomId];
+
+        }
+
+
+    }
+    console.log("Current Rooms:");
+    console.log(rooms);
+
+});
 
     socket.on("cursorMove", (data) => {
 
-    socket.broadcast.emit("cursorMove", data);
+    socket.to(socket.roomId).emit("cursorMove", data);
 
     
 });

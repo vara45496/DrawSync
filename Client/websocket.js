@@ -122,11 +122,12 @@ socket.on("userInfo", (data) => {
 
 });
 
-function joinApplication(name) {
+function joinApplication(name, roomId) {
 
     socket.emit("join", {
 
-        name: name
+        name: name,
+        roomId: roomId
 
     });
 

@@ -118,3 +118,45 @@ header{
     white-space: nowrap;
 
 }
+
+#joinBox input {
+
+    width: 260px;
+
+    padding: 12px;
+
+    font-size: 17px;
+
+    border-radius: 8px;
+
+    border: 1px solid #ccc;
+
+}
+
+#joinBox button {
+
+    width: 260px;
+
+    padding: 12px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #0078ff;
+
+    color: white;
+
+    transition: 0.3s;
+
+}
+
+#joinBox button:hover {
+
+    background: #005fcc;
+
+}
