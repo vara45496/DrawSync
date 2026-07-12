@@ -20,6 +20,54 @@ const remoteCursors = {};
 
 const remoteCursorContainer = document.getElementById("remoteCursors");
 
+function redrawCanvas(strokes) {
+
+    remoteCtx.clearRect(0, 0, remoteCanvas.width, remoteCanvas.height);
+
+    strokes.forEach((stroke) => {
+
+        remoteCtx.save();
+
+        if (stroke.tool === "eraser") {
+
+            remoteCtx.globalCompositeOperation = "destination-out";
+
+        } else {
+
+            remoteCtx.globalCompositeOperation = "source-over";
+
+        }
+
+        remoteCtx.strokeStyle = stroke.color;
+
+        remoteCtx.lineWidth = stroke.lineWidth;
+
+        remoteCtx.lineCap = "round";
+
+        remoteCtx.lineJoin = "round";
+
+        remoteCtx.beginPath();
+
+        const points = stroke.points;
+
+        if (points.length === 0) return;
+
+        remoteCtx.moveTo(points[0].x, points[0].y);
+
+        for (let i = 1; i < points.length; i++) {
+
+            remoteCtx.lineTo(points[i].x, points[i].y);
+
+        }
+
+        remoteCtx.stroke();
+
+        remoteCtx.restore();
+
+    });
+
+}
+
 socket.on("connect", () => {
     console.log("Connected to server!");
 });
@@ -119,6 +167,12 @@ socket.on("userInfo", (data) => {
     myName = data.name;
 
     myColor = data.color;
+
+});
+
+socket.on("drawingHistory", (strokes) => {
+
+    redrawCanvas(strokes);
 
 });
 

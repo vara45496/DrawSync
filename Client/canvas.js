@@ -8,6 +8,9 @@ const strokeWidth = document.getElementById("strokeWidth");
 const brushBtn = document.getElementById("brushBtn");
 const eraserBtn = document.getElementById("eraserBtn");
 const clearBtn = document.getElementById("clearBtn");
+const undoBtn = document.getElementById("undoBtn");
+const redoBtn = document.getElementById("redoBtn");
+
 ctx.lineWidth = 2;
 ctx.lineCap = "round";
 ctx.lineJoin = "round";
@@ -43,12 +46,14 @@ eraserBtn.addEventListener("click", function () {
 
 clearBtn.addEventListener("click", function () {
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    socket.emit("clearCanvas");
 
 });
 
 // Variable to check whether the user is drawing
 let isDrawing = false;
+
+let currentStroke = null;
 
 //When User pressed the Mouse Button
 canvas.addEventListener("mousedown", function (event) {
@@ -58,6 +63,18 @@ canvas.addEventListener("mousedown", function (event) {
     ctx.beginPath();
 
     ctx.moveTo(event.offsetX, event.offsetY);
+
+    currentStroke = {
+    color: ctx.strokeStyle,
+    lineWidth: ctx.lineWidth,
+    tool: currentTool,
+    points: []
+  };
+
+  currentStroke.points.push({
+    x: event.offsetX,
+    y: event.offsetY
+});
 
 });
 
@@ -81,6 +98,12 @@ canvas.addEventListener("mousemove", function (event) {
 
     ctx.stroke();
 
+    currentStroke.points.push({
+    x: event.offsetX,
+    y: event.offsetY
+});
+
+
     socket.emit("drawing", {
     x: event.offsetX,
     y: event.offsetY,
@@ -90,8 +113,9 @@ canvas.addEventListener("mousemove", function (event) {
     lineWidth: ctx.lineWidth,
     tool: currentTool
 
-});
+  });
 
+  
 });
 
 // When Mouse button Released
@@ -101,6 +125,18 @@ canvas.addEventListener("mouseup", function () {
 
      socket.emit("drawingEnd");
 
+     if (currentStroke !== null) {
+
+      socket.emit("strokeComplete", currentStroke);
+
+      currentStroke = null;
+
+    }
+
+
+    console.log(currentStroke);
+
+    currentStroke = null;
 });
 
 window.addEventListener("blur", function () {
@@ -115,5 +151,17 @@ document.addEventListener("visibilitychange", function () {
         ctx.beginPath();      // Reset current path
         socket.emit("drawingEnd");
     }
+});
+
+undoBtn.addEventListener("click", function () {
+
+    socket.emit("undo");
+
+});
+
+redoBtn.addEventListener("click", function () {
+
+    socket.emit("redo");
+
 });
 
