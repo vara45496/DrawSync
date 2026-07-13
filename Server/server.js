@@ -12,7 +12,7 @@ const io = new Server(server);
 //Whenever someone visits the website, send them the files inside the Client folder.
 app.use(express.static("Client"));
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const rooms = {};
 
