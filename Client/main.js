@@ -5,6 +5,7 @@ const nameInput = document.getElementById("nameInput");
 const roomInput = document.getElementById("roomInput");
 const createRoomBtn = document.getElementById("createRoomBtn");
 const joinRoomBtn = document.getElementById("joinRoomBtn");
+const copyRoomBtn = document.getElementById("copyRoomBtn");
 
 let userName = "";
 
@@ -42,6 +43,8 @@ function enterRoom(roomId) {
 
     app.style.display = "block";
 
+    document.getElementById("currentRoom").textContent = roomId;
+
 }
 
 
@@ -77,6 +80,16 @@ createRoomBtn.addEventListener("click", function () {
 
     roomInput.value = roomId;
 
+    document.getElementById("currentRoom").textContent = roomId;
+
     enterRoom(roomId);
+
+});
+
+copyRoomBtn.addEventListener("click", function(){
+
+    navigator.clipboard.writeText(currentRoom.textContent);
+
+    alert("Room ID Copied!");
 
 });

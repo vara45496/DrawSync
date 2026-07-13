@@ -15,7 +15,19 @@
 
     <div id="joinBox">
 
-        <h2>Welcome 👋</h2>
+        <div id="logo">
+
+    🎨
+
+</div>
+
+<h2>Collaborative Canvas</h2>
+
+<p id="subtitle">
+
+Draw together in real time
+
+</p>
 
         <input
             id="nameInput"
@@ -70,14 +82,41 @@
      <!-- Canvas Area -->
       <main id="workspace">
 
-    <section id="canvasContainer">
-        <canvas
-            id="drawingCanvas"
-            width="1200"
-            height="600">
-        </canvas>
+    <section id="canvasSection">
 
-        <div id="remoteCursors"></div>
+        <div id="canvasHeader">
+
+            <h2>Drawing Board</h2>
+
+           <div id="roomInfo">
+
+    <span>
+
+        Room ID:
+        <span id="currentRoom">------</span>
+
+    </span>
+
+    <button id="copyRoomBtn">
+        📋
+    </button>
+
+</div>
+
+        </div>
+
+        <section id="canvasContainer">
+
+            <canvas
+                id="drawingCanvas"
+                width="1200"
+                height="600">
+            </canvas>
+
+            <div id="remoteCursors"></div>
+
+        </section>
+
     </section>
 
     <aside id="users">
