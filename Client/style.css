@@ -417,9 +417,49 @@ button:hover{
 
 }
 
-#logo{
+#logo img{
 
-    font-size:65px;
+    width:120px;
+
+    height:auto;
+
+}
+
+#brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+#brandLogo{
+
+    width:70px;
+
+    height:70px;
+
+    object-fit:contain;
+
+}
+
+#brand h1{
+
+    margin:0;
+
+    font-size:36px;
+
+}
+
+#brand p{
+
+    margin-top:6px;
+
+    opacity:.9;
+
+    font-size:15px;
 
 }
 
